@@ -35,15 +35,44 @@ const displayDrinks = (drinks) => {
 
 loadDrinks("b");
 
+let count = 0;
 const handleAddToGroup = (drinkName) => {
+    if (count < 7) {
 
-    const groupList = document.getElementById("group-list");
-    const li = document.createElement("li");
-    li.innerText = `${drinkName}`;
-    groupList.appendChild(li);
+        const groupList = document.getElementById("group-list");
+        const li = document.createElement("li");
+        li.innerText = `${drinkName}`;
+        groupList.appendChild(li);
+        count++;
+        document.getElementById("total-cart").innerText = count;
+    }
+    else {
+        alert("You can only add up to 7 drinks to the group.");
+    }
 };
 
-
 const showDetails = (drinkId) => {
-    alert(`Showing details for drink: ${drinkId}`);
+    fetch(`https://www.thecocktaildb.com/api/json/v1/1/lookup.php?i=${drinkId}`)
+        .then(res => res.json())
+        .then(data => {
+            const drink = data.drinks[0];
+            document.getElementById("modal-title").innerText =
+                drink.strDrink;
+
+            document.getElementById("modal-body").innerHTML = `
+                <img src="${drink.strDrinkThumb}" class="img-fluid rounded mb-3"
+                    style="max-height: 250px">
+
+                <p>Category: ${drink.strCategory}</p>
+                <p>Alcoholic: ${drink.strAlcoholic}</p>
+                <p>Glass: ${drink.strGlass}</p>
+                <p>Instructions: ${drink.strInstructions}</p>
+            `;
+
+const modalElement = document.getElementById("drinkModal");
+
+const modal = new bootstrap.Modal(modalElement);
+
+modal.show();
+        })
 };
