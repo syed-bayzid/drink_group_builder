@@ -23,8 +23,8 @@ const displayDrinks = (drinks) => {
                     <p class="card-text">Category: ${drink.strCategory}</p>
                     <p class="card-text">Instructions: ${drink.strInstructions.slice(0, 15)}...</p>
                     <div class="d-flex justify-content-between">
-                        <button class="btn btn-outline-success btn-sm">Add to Group</button>
-                        <button class="btn btn-outline-success btn-sm">Details</button>
+                        <button class="btn btn-outline-success btn-sm" onclick="handleAddToGroup('${drink.strDrink}/')">Add to Group</button>
+                        <button id="detailsBtn" onclick="showDetails('${drink.idDrink}')" class="btn btn-outline-success btn-sm">Details</button>
                     </div>
                 </div>
             </div>
@@ -34,3 +34,16 @@ const displayDrinks = (drinks) => {
 };
 
 loadDrinks("b");
+
+const handleAddToGroup = (drinkName) => {
+
+    const groupList = document.getElementById("group-list");
+    const li = document.createElement("li");
+    li.innerText = `${drinkName}`;
+    groupList.appendChild(li);
+};
+
+
+const showDetails = (drinkId) => {
+    alert(`Showing details for drink: ${drinkId}`);
+};
